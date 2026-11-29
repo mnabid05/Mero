@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from scripts.sprt_status import GAME, summarize
+from scripts.search_retries import reservations
 from training.large_run import sha
 
 PENTA = re.compile(r"^Ptnml\(0-2\): \[([\d, ]+)\]")
@@ -62,8 +63,7 @@ def audit(path):
     if sha(book)!=fingerprints["book"] or sha(Path(metadata["command"][0]))!=fingerprints["fastchess"]:
         raise ValueError("changed harness or book")
     pins=json.loads((Path(__file__).resolve().parents[1]/"backtests/scale-campaign-inputs.json").read_text())
-    retry=json.loads((Path(__file__).resolve().parents[1]/"backtests/scale-lmr-fresh-retry.json").read_text())
-    specs=[*pins["books"].values(),retry["book"]]
+    specs=[*pins["books"].values(),*(record["book"] for record in reservations().values())]
     if (fingerprints["fastchess"]!=pins["fastchess_sha256"] or fingerprints["baseline"]!=pins["release_sha256"]
             or (fingerprints["book"],config["seed"]) not in {(v["sha256"],v["seed"]) for v in specs}):
         raise ValueError("not a pre-registered harness, control, book or seed")

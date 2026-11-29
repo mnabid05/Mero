@@ -10,6 +10,35 @@ from training.large_run import sha
 
 
 class CampaignGates(unittest.TestCase):
+    def test_interrupted_searches_only_retry_on_their_own_new_books(self):
+        from scripts.search_retries import reservations
+        retries=reservations()
+        books=list(campaign.PINS["books"].values())+[r["book"] for r in retries.values()]
+        self.assertEqual(len({b["seed"] for b in books}),len(books))
+        self.assertEqual(len({b["sha256"] for b in books}),len(books))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in retries:
+                old=root/"scale-results"/name/"sprt"
+                old.mkdir(parents=True)
+                (old/"result.json").write_text('{"status":"invalid: interrupted or failed"}')
+                (old/"match.log").write_text("fixture")
+                retries[name].update(invalid_result_sha256=sha(old/"result.json"),
+                                     invalid_log_sha256=sha(old/"match.log"))
+            pins={}
+            for name in ("lmr","rfp","lmp"):
+                binary=root/f"scale-search-{name}"/"mero"
+                binary.parent.mkdir()
+                binary.write_bytes(name.encode())
+                pins[name]={"sha256":sha(binary)}
+            with patch.dict(campaign.PINS,{"candidates":pins}), patch.object(campaign,"reservations",return_value=retries), patch.object(campaign,"match",return_value="H0") as gate:
+                campaign.search(root)
+                self.assertEqual([c.args[1] for c in gate.call_args_list],["lmp","lmr-ac-retry","rfp-ac-retry"])
+                self.assertEqual(gate.call_args_list[-1].kwargs,{"book_name":"rfp-ac-retry","search_name":"rfp"})
+                (root/"scale-results"/"lmr"/"sprt"/"match.log").write_text("different run")
+                with self.assertRaisesRegex(ValueError,"changed campaign input"):
+                    campaign.search(root)
+
     def test_active_writer_excludes_training_and_matches(self):
         with tempfile.TemporaryDirectory() as d:
             with campaign.machine_slot(Path(d)):

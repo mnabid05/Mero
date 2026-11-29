@@ -1,0 +1,24 @@
+{
+  "controller_commit_nps": {
+    "profile": "Controller-only change: unchanged search binaries; short fixed-node sample taken while discharging, not used for strength or promotion.",
+    "binary_sha256": {
+      "baseline": "c8aa94febb60d23ba0697ebfd40c02cda9598656d742928e59f3ee1ee643a796",
+      "candidate": "ee5ecc27335880396cc186a397d08df6851ae49db8a7b591085dce2fd5858553"
+    },
+    "aggregate_nps": {
+      "baseline": 1138790,
+      "candidate": 1073225
+    },
+    "median_paired_ratio": 0.931655624022671
+  },
+  "name": "rfp-ac-retry",
+  "candidate": "rfp",
+  "book": {
+    "sha256": "d183813804af06b8a779ffab2b10ad5f81d2f82fdce0786fd357b2951db7f795",
+    "seed": 915502,
+    "pairs": 2000
+  },
+  "invalid_result_sha256": "fe544b69d3e8315c7ef9a799c37301769a3db9360315943087637838583de9cb",
+  "invalid_log_sha256": "7b6226bfdd7116bae9b541b8be583cc6d1eb23579c577127e09ffcb20758241b",
+  "reason": "AC power disconnected after 29 completed games. No strength decision; discard the entire trial. Retry on a canonical-position-disjoint book reserved specifically for this frozen search-only candidate."
+}

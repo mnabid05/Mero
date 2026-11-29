@@ -14,6 +14,7 @@ from scripts.fresh_openings import verify
 from scripts.paired_speed import run as speed
 from scripts.scale_bench import bench
 from scripts.sprt_status import summarize
+from scripts.search_retries import reservations
 from training.large_run import atomic, sha, await_power, generate
 from training.probe_material import PANEL_HASH
 from training.opening_holdout import POLICY,book_hashes
@@ -136,9 +137,8 @@ def inputs(build,name):
     control=expect(build/"phase1-baseline/mwahaha-engine",PINS["release_sha256"])
     spec=PINS["books"].get(name)
     if spec is None:
-        retry=json.loads((REPO/"backtests/scale-lmr-fresh-retry.json").read_text())
-        if name!=retry["name"]: raise ValueError("unknown opening reservation")
-        spec=retry["book"]
+        spec=next((r["book"] for r in reservations().values() if r["name"]==name),None)
+        if spec is None: raise ValueError("unknown opening reservation")
     book=expect(build/"scale-openings"/(name+".epd"),spec["sha256"])
     info=verify(book)
     if (info["seed"]!=spec["seed"] or info["pairs"]!=2000 or
@@ -196,20 +196,20 @@ def match(build,name,binary,gate=None,*,book_name=None,search_name=None):
 
 
 def search(build):
-    deferred=None
+    deferred=[]
+    retries=reservations()
     for name, spec in PINS["candidates"].items():
         candidate=expect(build/f"scale-search-{name}"/"mero",spec["sha256"])
         old=build/"scale-results"/name/"sprt"
-        if name=="lmr" and (old/"result.json").exists() and json.loads((old/"result.json").read_text())["status"].startswith("invalid"):
-            retry=json.loads((REPO/"backtests/scale-lmr-fresh-retry.json").read_text())
+        if name in retries and (old/"result.json").exists() and json.loads((old/"result.json").read_text())["status"].startswith("invalid"):
+            retry=retries[name]
             expect(old/"result.json",retry["invalid_result_sha256"]);expect(old/"match.log",retry["invalid_log_sha256"])
-            deferred=(retry["name"],candidate)
-            print("lmr: original trial invalid. Fresh retry scheduled after untouched search tests.",flush=True)
+            deferred.append((name,retry["name"],candidate))
+            print(f"{name}: original trial invalid. Fresh retry scheduled after untouched search tests.",flush=True)
             continue
         print(f"{name}: {match(build,name,candidate)}",flush=True)
-    if deferred:
-        retry,exe=deferred
-        print(f"{retry}: {match(build,retry,exe,book_name=retry,search_name='lmr')}",flush=True)
+    for original,retry,exe in deferred:
+        print(f"{retry}: {match(build,retry,exe,book_name=retry,search_name=original)}",flush=True)
 
 
 def networks(build):
