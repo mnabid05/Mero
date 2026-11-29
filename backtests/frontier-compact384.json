@@ -1,0 +1,628 @@
+{
+  "scope": "Release Mero 8 vs the compact ARM SCReLU head from f288c80 on its 384-unit release weights. One thread; 240,000 nodes per FEN, alternating order over six rounds. Mac discharging. This is throughput, not clocked playing strength.",
+  "parity": {
+    "kernels": 2,
+    "binary_sha256": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5",
+    "kernel_sha256": [
+      "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5",
+      "6e0a52871d39ce2cc807bd20aa44176fd19abb0885512ea3ea55401fd74d9653"
+    ],
+    "weights_sha256": "2764a12afc0179e39c4292f560cb761f69f390ee99258ca76275d3c5aabb4134",
+    "unique_fens": 555,
+    "material_buckets": 8,
+    "trace_paths": 17,
+    "trace_scores": 1001,
+    "integer_mismatches": 0
+  },
+  "binary_sha256": {
+    "baseline": "175f5bef17bb427bd5b9770a3bea65503d0ccc32606db6a558a736a73fb17a16",
+    "candidate": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5"
+  },
+  "aggregate_nps": {
+    "baseline": 1101759,
+    "candidate": 1314168
+  },
+  "median_paired_ratio": 1.1883824911389036,
+  "samples": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 159,
+        "nps": 1509433
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 128,
+        "nps": 1875000
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 222,
+        "nps": 1081081
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 305,
+        "nps": 786885
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 204,
+        "nps": 1176470
+      },
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 129,
+        "nps": 1860465
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 221,
+        "nps": 1085972
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 243,
+        "nps": 987654
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 130,
+        "nps": 1846153
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 173,
+        "nps": 1387283
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 257,
+        "nps": 933852
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 228,
+        "nps": 1052631
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 117,
+        "nps": 2051282
+      },
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 137,
+        "nps": 1751824
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 237,
+        "nps": 1012658
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 207,
+        "nps": 1159420
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 161,
+        "nps": 1490683
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 129,
+        "nps": 1860465
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 221,
+        "nps": 1085972
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 254,
+        "nps": 944881
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 134,
+        "nps": 1791044
+      },
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 109,
+        "nps": 2201834
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 265,
+        "nps": 905660
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 275,
+        "nps": 872727
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 142,
+        "nps": 1690140
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 220,
+        "nps": 1090909
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 259,
+        "nps": 926640
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 232,
+        "nps": 1034482
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 112,
+        "nps": 2142857
+      },
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 144,
+        "nps": 1666666
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 303,
+        "nps": 792079
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 320,
+        "nps": 750000
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 204,
+        "nps": 1176470
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 147,
+        "nps": 1632653
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 256,
+        "nps": 937500
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 306,
+        "nps": 784313
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 147,
+        "nps": 1632653
+      },
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 121,
+        "nps": 1983471
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 234,
+        "nps": 1025641
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 258,
+        "nps": 930232
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 140,
+        "nps": 1714285
+      },
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          14
+        ],
+        "bestmove": "e2e4",
+        "nodes": 240000,
+        "ms": 164,
+        "nps": 1463414
+      }
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 293,
+        "nps": 819112
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          -55
+        ],
+        "bestmove": "e2a6",
+        "nodes": 240000,
+        "ms": 248,
+        "nps": 967741
+      }
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "candidate": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 120,
+        "nps": 2000000
+      },
+      "baseline": {
+        "depth": 12,
+        "score": [
+          "cp",
+          190
+        ],
+        "bestmove": "b4f4",
+        "nodes": 240000,
+        "ms": 141,
+        "nps": 1702127
+      }
+    },
+    {
+      "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+      "baseline": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 250,
+        "nps": 960000
+      },
+      "candidate": {
+        "depth": 8,
+        "score": [
+          "cp",
+          207
+        ],
+        "bestmove": "c3d5",
+        "nodes": 240000,
+        "ms": 205,
+        "nps": 1170731
+      }
+    }
+  ]
+}
