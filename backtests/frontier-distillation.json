@@ -1,0 +1,264 @@
+{
+  "scope": "Local CPU pilots, not a strength result. Mero 8 is still the release; no game used for a 3000 claim.",
+  "selfplay_producer_sha256": "175f5bef17bb427bd5b9770a3bea65503d0ccc32606db6a558a736a73fb17a16",
+  "source_games": "Two batches of 64. The last two fits use identical second-batch labels for a controlled replay ablation.",
+  "release_retention_mse": 0.031297940760850906,
+  "recipes": [
+    {
+      "candidate": "pilot",
+      "result": "rejected before timed play",
+      "train": {
+        "scope": "offline CPU pilot only; never an Elo test",
+        "initial": "2764a12afc0179e39c4292f560cb761f69f390ee99258ca76275d3c5aabb4134",
+        "trained": "58a14f7ef09a3e3605696198e44745877ad859535ca45b8c6afbe8e1a75ba2bb",
+        "data": "068c83d269f430af2040a4abaa142017b0bc2870570253ded0ed38a1d1f647e7",
+        "train": 777,
+        "valid": 119,
+        "epochs": 8,
+        "search_wdl_fraction": 0.75,
+        "actual_game_fraction": 0.25,
+        "before": {
+          "mixed_mse": 0.04744063317775726,
+          "teacher_mse": 0.048763472586870193,
+          "outcome_brier": 0.06858740001916885
+        },
+        "after": {
+          "mixed_mse": 0.04587269574403763,
+          "teacher_mse": 0.04686661437153816,
+          "outcome_brier": 0.06800618767738342
+        }
+      },
+      "data": {
+        "schema": 1,
+        "teacher": "bc0cac905ecdf2147fe22055c733bcd999b1e3f7c399fbaf7fb9055786563590",
+        "shard": {
+          "format": "bulletformat-chessboard-v1",
+          "games": 64,
+          "completed": 64,
+          "positions": 5773,
+          "seed": 28011101,
+          "workers": 2,
+          "nodes": 5000,
+          "opening_plies": 8,
+          "mode": "active"
+        },
+        "ledger_sha256": "a0b89bee2126e3bad8f9ec61b4ff9a082edbdd5cf00d80bd0c9fcf6a90b67fa9",
+        "labels_sha256": "068c83d269f430af2040a4abaa142017b0bc2870570253ded0ed38a1d1f647e7",
+        "nodes": 16384,
+        "stride": 4,
+        "counts": {
+          "train": 777,
+          "valid": 119,
+          "reserved": 0,
+          "short": 1,
+          "checked_games": 64,
+          "skipped_teacher": 533
+        }
+      },
+      "regression": {
+        "blind_queen": {
+          "n": 274,
+          "median_cp": 1041,
+          "nonpositive": 0,
+          "passed": false,
+          "panel_sha256": "f0dda38ddeb8c8ce6810f60496e4dd76e3c8887f79be7fe52d5125476cab4259",
+          "binary_sha256": "ad4bda442f69d5a97fc860e5161c81d211c949482c896c82344459ca08e43603"
+        },
+        "valid_rows": 16318,
+        "Mero8": 0.031297940760850906,
+        "pilot": 0.032951079308986664,
+        "original_queen": {
+          "n": 248,
+          "median_cp": 1030.5,
+          "nonpositive": 0
+        }
+      }
+    },
+    {
+      "candidate": "ablation",
+      "result": "rejected before timed play",
+      "train": {
+        "scope": "offline CPU pilot only; never an Elo test",
+        "initial": "2764a12afc0179e39c4292f560cb761f69f390ee99258ca76275d3c5aabb4134",
+        "trained": "a8ec5a42c70eeab821d79fdc0e37d6e624c7e42063fdda8feba9e282d2e723b1",
+        "data": "12ecd35cc08ebc15bc472ede190c84165fc0d6e787dc851927692dd54388f44b",
+        "train": 744,
+        "distilled_rows": 744,
+        "replay_rows": 0,
+        "replay_source": null,
+        "valid": 181,
+        "epochs": 8,
+        "search_wdl_fraction": 0.75,
+        "actual_game_fraction": 0.25,
+        "before": {
+          "mixed_mse": 0.024454722180962563,
+          "teacher_mse": 0.04348326101899147,
+          "outcome_brier": 0.0966312363743782
+        },
+        "after": {
+          "mixed_mse": 0.024464847519993782,
+          "teacher_mse": 0.042299650609493256,
+          "outcome_brier": 0.10022258013486862
+        }
+      },
+      "data": {
+        "schema": 1,
+        "teacher": "bc0cac905ecdf2147fe22055c733bcd999b1e3f7c399fbaf7fb9055786563590",
+        "shard": {
+          "format": "bulletformat-chessboard-v1",
+          "games": 64,
+          "completed": 64,
+          "positions": 5787,
+          "seed": 28011102,
+          "workers": 2,
+          "nodes": 5000,
+          "opening_plies": 8,
+          "mode": "active"
+        },
+        "ledger_sha256": "490819d14e9f96af0b7659c114043f27a46fbb983c340065179239c8f59df1d2",
+        "labels_sha256": "12ecd35cc08ebc15bc472ede190c84165fc0d6e787dc851927692dd54388f44b",
+        "nodes": 16384,
+        "stride": 4,
+        "counts": {
+          "train": 744,
+          "valid": 181,
+          "reserved": 0,
+          "short": 0,
+          "checked_games": 64,
+          "skipped_teacher": 506
+        }
+      },
+      "regression": {
+        "original_queen": {
+          "n": 248,
+          "median_cp": 1022,
+          "nonpositive": 0
+        },
+        "blind_queen": {
+          "n": 274,
+          "median_cp": 1039,
+          "nonpositive": 0,
+          "passed": false,
+          "panel_sha256": "f0dda38ddeb8c8ce6810f60496e4dd76e3c8887f79be7fe52d5125476cab4259",
+          "binary_sha256": "646aa34691ef007838fc3439c0279db333756c0d2806bbe44c09ae228036dd63"
+        },
+        "valid_rows": 16318,
+        "retention_mse": 0.03226068988442421
+      }
+    },
+    {
+      "candidate": "replay",
+      "result": "rejected before timed play",
+      "train": {
+        "scope": "offline CPU pilot only; never an Elo test",
+        "initial": "2764a12afc0179e39c4292f560cb761f69f390ee99258ca76275d3c5aabb4134",
+        "trained": "a80f07fd3088b651d53689bc5b3da4f189049f19dba72dcdc5544f60819dcfae",
+        "data": "12ecd35cc08ebc15bc472ede190c84165fc0d6e787dc851927692dd54388f44b",
+        "train": 2976,
+        "distilled_rows": 744,
+        "replay_rows": 2232,
+        "replay_source": "45408fcaeedff7cb798f2cdac6d6c27b1ec912b28cc24a426d10d419dc704c74",
+        "valid": 181,
+        "epochs": 8,
+        "search_wdl_fraction": 0.75,
+        "actual_game_fraction": 0.25,
+        "before": {
+          "mixed_mse": 0.024454722180962563,
+          "teacher_mse": 0.04348326101899147,
+          "outcome_brier": 0.0966312363743782
+        },
+        "after": {
+          "mixed_mse": 0.024079233407974243,
+          "teacher_mse": 0.04157013073563576,
+          "outcome_brier": 0.10086868703365326
+        }
+      },
+      "data": {
+        "schema": 1,
+        "teacher": "bc0cac905ecdf2147fe22055c733bcd999b1e3f7c399fbaf7fb9055786563590",
+        "shard": {
+          "format": "bulletformat-chessboard-v1",
+          "games": 64,
+          "completed": 64,
+          "positions": 5787,
+          "seed": 28011102,
+          "workers": 2,
+          "nodes": 5000,
+          "opening_plies": 8,
+          "mode": "active"
+        },
+        "ledger_sha256": "490819d14e9f96af0b7659c114043f27a46fbb983c340065179239c8f59df1d2",
+        "labels_sha256": "12ecd35cc08ebc15bc472ede190c84165fc0d6e787dc851927692dd54388f44b",
+        "nodes": 16384,
+        "stride": 4,
+        "counts": {
+          "train": 744,
+          "valid": 181,
+          "reserved": 0,
+          "short": 0,
+          "checked_games": 64,
+          "skipped_teacher": 506
+        }
+      },
+      "regression": {
+        "original_queen": {
+          "n": 248,
+          "median_cp": 1008.5,
+          "nonpositive": 0
+        },
+        "blind_queen": {
+          "n": 274,
+          "median_cp": 1021,
+          "nonpositive": 0,
+          "passed": false,
+          "panel_sha256": "f0dda38ddeb8c8ce6810f60496e4dd76e3c8887f79be7fe52d5125476cab4259",
+          "binary_sha256": "ea194043c2bb80f2d3db47a0d709bc2fd7a99d945eb9a0acf5120d9c4bec9aeb"
+        },
+        "valid_rows": 16318,
+        "retention_mse": 0.03212783858180046
+      }
+    }
+  ],
+  "mixed_format_smoke": {
+    "scope": "smoke; not eligible for production",
+    "strong_teacher_rows": 1520,
+    "replay_rows": 4560,
+    "valid": 299,
+    "teacher_sources": [
+      "068c83d269f430af2040a4abaa142017b0bc2870570253ded0ed38a1d1f647e7",
+      "12ecd35cc08ebc15bc472ede190c84165fc0d6e787dc851927692dd54388f44b"
+    ],
+    "previous_train": "45408fcaeedff7cb798f2cdac6d6c27b1ec912b28cc24a426d10d419dc704c74",
+    "previous_holdout": "339e241519b0d96d4e474902143ce9481ddddb5893664bc623fc9ae5848b3400",
+    "queen_layouts_sha256": "21bfa79548f30fd15a7e6e628abbeb586dd0a966413d4beaa155510db15f1111",
+    "train_sha256": "13ad5636a1fea23703fd089f4e0c64725776f37228185bbbe41bcc65fd002089",
+    "valid_sha256": "93dd3c3581d99bb9aa0b294b9d0c33e6f97ed10f4ab02c3621de3935570bc389"
+  },
+  "oracle": {
+    "upstream": "bulletformat 1.8.0",
+    "executable_sha256": "f58403ce1cb0b083c642a3febdb1a825000e07ecc785f4bd6b909a3dca6f79d5",
+    "positions": 1821,
+    "byte_mismatches": 0
+  },
+  "search_gate_books": {
+    "compact384": {
+      "seed": 31008101,
+      "sha256": "676ee2920938266667fc71cbefcc6251960f7836ee4937c546de041078642253"
+    },
+    "future_net": {
+      "seed": 31008102,
+      "sha256": "c0907b7dc6ab8dd16c0b90c3631bfe9cb2eb08e551ab2bac0d384960f16becb5"
+    }
+  },
+  "infra_commit_nps": {
+    "binary_sha256": {
+      "baseline": "175f5bef17bb427bd5b9770a3bea65503d0ccc32606db6a558a736a73fb17a16",
+      "candidate": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5"
+    },
+    "aggregate_nps": {
+      "baseline": 1189591,
+      "candidate": 1409691
+    },
+    "median_paired_ratio": 1.2109207918461637
+  }
+}

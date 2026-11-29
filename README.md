@@ -1,5 +1,8 @@
 # Mero Chess Engine
 
+**Research branch:** [Mero's 3000-setting campaign](docs/FRONTIER.md) contains
+experiments, not a new rated release. Use `main` for the validated Mero 8.
+
 A self-contained original chess engine written in Python, C, and C++.
 
 Mero plays using its own search and embedded weights. No Stockfish, PyTorch,

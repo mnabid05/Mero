@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, codex/mero-2300]
+    branches: [main, codex/mero-2300, codex/mero-3000-lab]
   pull_request:
 
 permissions:
