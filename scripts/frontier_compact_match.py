@@ -9,8 +9,30 @@ import sys
 
 from scripts.frontier_rating import ROOT, burn_book, digest, powered
 
+RESERVATIONS = {
+    "compact384-r1": (31008103, "38492b5b65f1613ea06b78880e4de51b69d4ba0c92eb51d7b3ec95e1e78852db"),
+    "compact384-confirm": (31008104, "f707f7efa77361024bd56a1ea18c1e647b47047035e30fc635a1b49f38f741b2"),
+}
 
-def run(research, baseline, candidate, output):
+def arguments(harness,candidate,baseline,book,destination,baseline_sha):
+    # scripts.run_sprt has five positional paths. Do not pass Fastchess's CLI
+    # or a similarly named wrapper's arguments to this entry point.
+    return [sys.executable,"-u","-m","scripts.run_sprt",harness,candidate,baseline,book,destination,
+            "--baseline-sha",baseline_sha,"--fresh","--jobs","4"]
+
+
+def validate_cli(research,harness,candidate,baseline,book,output):
+    # Deliberately wrong control fingerprint: the REAL parser, power guard
+    # and opening replayer must reach the control check, before any game starts.
+    dest=output/"preflight-no-tournament"
+    args=arguments(harness,candidate,baseline,book,dest,"0"*64)
+    check=subprocess.run(args,cwd=research,text=True,capture_output=True,timeout=90)
+    if (check.returncode!=1 or dest.exists() or not check.stderr.rstrip().endswith(
+            "ValueError: fresh strength tests require the pinned release executable")):
+        raise RuntimeError("runner preflight failed; book not consumed: "+check.stderr[-500:])
+
+
+def run(research, baseline, candidate, output, primary=None):
     powered()
     evidence=json.loads((ROOT/"backtests/frontier-compact384.json").read_text())
     if {k:digest(p) for k,p in (("baseline",baseline),("candidate",candidate))} != evidence["binary_sha256"]:
@@ -21,18 +43,24 @@ def run(research, baseline, candidate, output):
     lock=research/"build/mero20m-01/.generator.lock"
     with lock.open("r") as f:
         fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        name="compact384-r1" if primary is None else "compact384-confirm"
+        if primary is not None:
+            from scripts.frontier_pair_audit import audit
+            if audit(primary/"sprt","compact384-r1")["decision"]!="H1":
+                raise ValueError("a verified win on the primary book is required")
+        seed,book_sha=RESERVATIONS[name]
         output.mkdir(parents=True,exist_ok=False)
         for ext in ("epd","json"):
-            p=ROOT/f"training/frontier-books/compact384.{ext}.gz"
-            (output/f"compact384.{ext}").write_bytes(gzip.decompress(p.read_bytes()))
-        book=output/"compact384.epd"
-        manifest=json.loads((output/"compact384.json").read_text())
-        if (digest(book)!="676ee2920938266667fc71cbefcc6251960f7836ee4937c546de041078642253" or
-                manifest["seed"]!=31008101 or manifest["control_sha256"]!=digest(baseline)):
+            p=ROOT/f"training/frontier-books/{name}.{ext}.gz"
+            (output/f"{name}.{ext}").write_bytes(gzip.decompress(p.read_bytes()))
+        book=output/f"{name}.epd"
+        manifest=json.loads(book.with_suffix(".json").read_text())
+        if (digest(book)!=book_sha or manifest["seed"]!=seed or
+                manifest["control_sha256"]!=digest(baseline)):
             raise ValueError("different search book or screening engine")
-        args=[sys.executable,"-u","-m","scripts.run_sprt","--fastchess",harness,"--candidate",candidate,
-              "--baseline",baseline,"--baseline-sha",digest(baseline),"--book",book,"--fresh",
-              "--jobs","4","--output",output/"sprt"]
+        validate_cli(research,harness,candidate,baseline,book,output)
+        powered()
+        args=arguments(harness,candidate,baseline,book,output/"sprt",digest(baseline))
         burn_book(lock.parent,digest(book),digest(candidate))
         return subprocess.run(args,cwd=research,check=False).returncode
 
@@ -40,5 +68,7 @@ def run(research, baseline, candidate, output):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for key in ("research","baseline","candidate","output"):p.add_argument(key,type=Path)
+    p.add_argument("--confirm-primary",type=Path,help="independently audit this primary before confirming")
     a=p.parse_args()
-    raise SystemExit(run(*(v.resolve() for v in (a.research,a.baseline,a.candidate,a.output))))
+    raise SystemExit(run(*(v.resolve() for v in (a.research,a.baseline,a.candidate,a.output)),
+                         primary=a.confirm_primary.resolve() if a.confirm_primary else None))

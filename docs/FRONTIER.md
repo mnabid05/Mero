@@ -39,7 +39,7 @@ M8="$RESEARCH/build/campaign-calibrated384/native/mwahaha-engine"
 SF="$RESEARCH/build/opponents/stockfish/stockfish-macos-m1-apple-silicon"
 LOCK="$RESEARCH/build/mero20m-01/.generator.lock"
 python3 scripts/build_native.py --output-dir build/lab-neon384
-python3 -m scripts.frontier_compact_match "$RESEARCH" "$M8" build/lab-neon384/mwahaha-engine build/frontier-compact-sprt
+python3 -m scripts.frontier_compact_match "$RESEARCH" "$M8" build/lab-neon384/mwahaha-engine build/frontier-compact-r1
 ```
 
 This is a single **8+0.08, [0,+10] normalized SPRT** against frozen Mero 8,
@@ -48,6 +48,18 @@ opponent hashes. Color pairs share an opening. Consumed books cannot be
 reused, even if the power drops. Independently confirm an H1 on a different
 book before promoting. The six earlier search candidates remain separate
 experiments: a gain against Mero 7 must also work on top of Mero 8.
+
+The original compact-head book (31008101) was retired after a launcher
+argument error, before Fastchess started. Its zero games are not data.
+The corrected launcher tests the actual harness CLI before burning a book.
+The retry (31008103) and conditional confirmation (31008104) use distinct
+books, the identical engines and the original statistical settings.
+
+```sh
+python3 -m scripts.frontier_pair_audit build/frontier-compact-r1/sprt compact384-r1
+# Only after an audited H1:
+python3 -m scripts.frontier_compact_match "$RESEARCH" "$M8" build/lab-neon384/mwahaha-engine build/frontier-compact-confirm --confirm-primary build/frontier-compact-r1
+```
 
 ```sh
 python3 -m training.frontier_batch "$M8" "$SF" "$LOCK" build/frontier-production --shards 4 --workers 4
