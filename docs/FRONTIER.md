@@ -10,8 +10,13 @@ to one. We do not project another 523 Elo from node speed or training loss.
   `f288c80` was tested on the released 384-unit network. Median throughput
   improved 18.8% across 24 interleaved searches on an M4. Depth, move, score
   and node count matched the release on every search; the parity audit matched
-  all 555 positions and 1,001 make/undo scores. Power was not stable for
-  a clocked match. [Measurements](../backtests/frontier-compact384.json).
+  all 555 positions and 1,001 make/undo scores.
+  [Fixed-node measurements](../backtests/frontier-compact384.json).
+  On a subsequent powered run, the same binaries measured +17.56% median
+  throughput, then scored 327 wins, 150 draws and 235 losses in the
+  8+0.08 primary match. The normalized SPRT accepted H1 after 356 pairs
+  (LLR 2.95); Fastchess reported +45.15 ±20.66 relative Elo. No forfeits.
+  [Primary evidence and raw log](../backtests/frontier-compact-primary.json).
 * **Stronger teacher, honest rejection.** Frozen Mero 8 played two independent
   batches of 64 games at 5,000 nodes/move. Unrestricted Stockfish 18 searched
   sampled positions at 16,384 nodes, from the actual move history, with its
@@ -27,7 +32,7 @@ to one. We do not project another 523 Elo from node speed or training loss.
   gates. No pilot was released or played in a timed match.
   [Pilot evidence and data hashes](../backtests/frontier-distillation.json).
 
-## Next powered run
+## Reproducing the powered experiments
 
 Set `RESEARCH` to the local checkout of [the pinned research tooling](https://github.com/mnabid05/Mero/tree/af2f377).
 It contains the earlier frozen binaries and 20M split in its local build
@@ -55,10 +60,18 @@ The corrected launcher tests the actual harness CLI before burning a book.
 The retry (31008103) and conditional confirmation (31008104) use distinct
 books, the identical engines and the original statistical settings.
 
+The first confirmation was interrupted after 480 games when the Mac lost
+AC power. It counts as **no evidence** toward the second decision. Keep the
+original log and reservation retired; never resume it. The next sequential
+seed (31008105) was reserved for a fresh stand-alone confirmation on a
+different set of 2,000 opening pairs. [Interruption record](../backtests/frontier-confirm-power-interruption.json).
+
 ```sh
 python3 -m scripts.frontier_pair_audit build/frontier-compact-r1/sprt compact384-r1
 # Only after an audited H1:
 python3 -m scripts.frontier_compact_match "$RESEARCH" "$M8" build/lab-neon384/mwahaha-engine build/frontier-compact-confirm --confirm-primary build/frontier-compact-r1
+# On this host the above book is retired. On stable AC, use the fresh retry:
+python3 -m scripts.frontier_compact_match "$RESEARCH" "$M8" build/lab-neon384/mwahaha-engine build/frontier-compact-confirm-r2 --confirm-primary build/frontier-compact-r1 --retry-interrupted build/frontier-compact-confirm
 ```
 
 ```sh
@@ -87,6 +100,48 @@ and the frozen 204.11592-cp link. Use quantized held-out loss for checkpoint
 selection, then test native/scalar parity and both queen panels before games.
 Test king-relative input buckets as their own ablation after this baseline;
 do not simultaneously enlarge the network and change the training distribution.
+
+Fresh teacher shards exclude entire games beginning at any of the 2,512
+reserved roots (2,000 for the new-net SPRT and 512 for the external test).
+The exporter also removes those layouts in either orientation from replay.
+The shuffled historical replay file has no game boundaries; this is a
+position-level exclusion for replay, not a whole-game guarantee for that
+historical file. The external-test roots were already held out by whole
+game when the original file was produced.
+
+Once the production mix is sealed, run
+`python3 -m training.frontier_train "$RESEARCH" MIX_DIR NEW_OUTPUT`.
+It checks the split and file hashes, acquires the host lock, runs the pinned
+Bullet/Metal trainer, selects on held-out integer loss, builds both kernels,
+and emits `qualification.json` only after validating parity and measuring
+both fixed queen panels and interleaved NPS against Mero 8. No pilot bypass
+or automatic promotion is supported.
+
+To continue after the first four **sealed** shards without manually guessing
+how many samples each game yields, run:
+
+```sh
+python3 -m training.frontier_first_batch "$RESEARCH" build/frontier-production build/frontier-first4-audit
+python3 -m training.frontier_campaign run "$RESEARCH" build/frontier-production build/frontier-fit --max-shards 1280 --workers 4 --first-audit build/frontier-first4-audit/COMPLETE.json
+```
+
+This local campaign extends by at most 64 shards per step. It measures the
+actual globally deduplicated training count before fitting, preserves partial
+work, refuses changed producer data, and stops at the shard cap, a power fault,
+less than 15 GiB free at a checkpoint, or a network qualification result.
+Neither reaching the row quota nor passing qualification is an Elo result.
+The required first-batch audit independently re-searches 32 fresh teacher
+labels across both splits and colors, replays four full games against the
+Mero 8 producer, and checks an entire shard with upstream Rust Bullet encoding.
+
+**Isolate the network change.** If the compact kernel wins its independent
+confirmation, use the frozen compact Mero 8 binary (the original release
+weights) as the control for the next net on that kernel. A gain over the
+older, slower binary alone cannot be credited to training. If the kernel
+does not confirm, rebuild and recheck the qualified weights with the
+released kernel before matching; use that kernel on both sides. The
+production fitter also rebuilds the identical-source, original-weight
+control and records a separate NPS comparison that isolates the weight change.
 
 ## What would justify “3000”?
 

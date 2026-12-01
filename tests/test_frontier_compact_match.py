@@ -6,8 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.frontier_compact_match import RESERVATIONS, arguments, validate_cli
+from scripts.frontier_compact_match import RESERVATIONS, arguments, validate_cli, verify_interruption
 from scripts.frontier_pair_audit import paired_results
+from scripts.frontier_sprt_status import summarize
 
 
 class CompactMatchTests(unittest.TestCase):
@@ -50,3 +51,26 @@ class CompactMatchTests(unittest.TestCase):
     def test_independent_audit_rejects_missing_partner(self):
         with self.assertRaises(ValueError):
             paired_results(["Finished game 1 (New vs Main): 1-0 {White mates}","Ptnml(0-2): [0, 0, 0, 0, 1]"])
+
+    def test_clean_negative_cannot_be_retried_as_a_power_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            for name in ("match.log","result.json","config.json","inputs.json"):
+                (p/name).write_text('{"status":"H0"}')
+            with self.assertRaisesRegex(ValueError,"never a clean negative"):
+                verify_interruption(p)
+
+    def test_published_trials_replay_without_the_original_mac(self):
+        import gzip,hashlib
+        directory=Path(__file__).resolve().parents[1]/"backtests"
+        reports=sorted(directory.glob("frontier-compact-*.json"))
+        self.assertIn(directory/"frontier-compact-primary.json",reports)
+        for path in reports:
+            m=json.loads(path.read_text()); compressed=(directory/m["log"]).read_bytes()
+            self.assertEqual(hashlib.sha256(compressed).hexdigest(),m["log_gz_sha256"])
+            raw=gzip.decompress(compressed)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),m["audit"]["log_sha256"])
+            lines=raw.decode().splitlines()
+            self.assertEqual(summarize(lines),m["status"])
+            self.assertEqual(paired_results(lines)["pentanomial"],m["audit"]["pentanomial"])
+            self.assertEqual(RESERVATIONS[m["reservation"]],(m["seed"],m["audit"]["sha256"]["book"]))

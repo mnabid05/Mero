@@ -12,6 +12,7 @@ from scripts.frontier_rating import ROOT, burn_book, digest, powered
 RESERVATIONS = {
     "compact384-r1": (31008103, "38492b5b65f1613ea06b78880e4de51b69d4ba0c92eb51d7b3ec95e1e78852db"),
     "compact384-confirm": (31008104, "f707f7efa77361024bd56a1ea18c1e647b47047035e30fc635a1b49f38f741b2"),
+    "compact384-confirm-r2": (31008105, "40b409703cfbd8ae75367c72bcece8ee9c37ecea3a5dffc17afabde43b0b37d3"),
 }
 
 def arguments(harness,candidate,baseline,book,destination,baseline_sha):
@@ -32,7 +33,17 @@ def validate_cli(research,harness,candidate,baseline,book,output):
         raise RuntimeError("runner preflight failed; book not consumed: "+check.stderr[-500:])
 
 
-def run(research, baseline, candidate, output, primary=None):
+def verify_interruption(path):
+    incident=json.loads((ROOT/"backtests/frontier-confirm-power-interruption.json").read_text())
+    if (not path.is_dir() or any(digest(path/key)!=sig for key,sig in incident["audit_sha256"].items())):
+        raise ValueError("retry only the registered interrupted confirmation, never a clean negative test")
+    result=json.loads((path/"result.json").read_text())
+    if (result["interrupted"]!=incident["root_cause_reported_by_watchdog"] or result["games"]!=incident["games_discarded"]
+            or result["status"]!="invalid: interrupted or failed"):
+        raise ValueError("not the registered external power failure")
+
+
+def run(research, baseline, candidate, output, primary=None, interrupted=None):
     powered()
     evidence=json.loads((ROOT/"backtests/frontier-compact384.json").read_text())
     if {k:digest(p) for k,p in (("baseline",baseline),("candidate",candidate))} != evidence["binary_sha256"]:
@@ -48,6 +59,10 @@ def run(research, baseline, candidate, output, primary=None):
             from scripts.frontier_pair_audit import audit
             if audit(primary/"sprt","compact384-r1")["decision"]!="H1":
                 raise ValueError("a verified win on the primary book is required")
+        if interrupted is not None:
+            if primary is None:raise ValueError("a retry still requires the independently audited primary win")
+            verify_interruption(interrupted/"sprt")
+            name="compact384-confirm-r2"
         seed,book_sha=RESERVATIONS[name]
         output.mkdir(parents=True,exist_ok=False)
         for ext in ("epd","json"):
@@ -69,6 +84,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for key in ("research","baseline","candidate","output"):p.add_argument(key,type=Path)
     p.add_argument("--confirm-primary",type=Path,help="independently audit this primary before confirming")
+    p.add_argument("--retry-interrupted",type=Path,help="retired confirmation directory; requires --confirm-primary")
     a=p.parse_args()
     raise SystemExit(run(*(v.resolve() for v in (a.research,a.baseline,a.candidate,a.output)),
-                         primary=a.confirm_primary.resolve() if a.confirm_primary else None))
+                         primary=a.confirm_primary.resolve() if a.confirm_primary else None,
+                         interrupted=a.retry_interrupted.resolve() if a.retry_interrupted else None))

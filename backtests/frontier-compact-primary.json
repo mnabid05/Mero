@@ -1,0 +1,71 @@
+{
+  "experiment": "Mero 8 compact ARM NNUE kernel vs released Mero 8; identical weights",
+  "scope": "relative Fastchess Elo at this time control; not an absolute rating",
+  "seed": 31008103,
+  "reservation": "compact384-r1",
+  "weights_sha256": "2764a12afc0179e39c4292f560cb761f69f390ee99258ca76275d3c5aabb4134",
+  "tc": "8+0.08",
+  "threads_each": 1,
+  "hash_mib_each": 16,
+  "concurrency": 4,
+  "rounds_cap": 2000,
+  "sprt": {
+    "alpha": 0.05,
+    "beta": 0.05,
+    "elo0": 0.0,
+    "elo1": 10.0,
+    "model": "normalized",
+    "enabled": true
+  },
+  "status": {
+    "status": "H1",
+    "games": 712,
+    "wins": 327,
+    "draws": 150,
+    "losses": 235,
+    "reported_llr": 2.95,
+    "faults": [],
+    "warnings": {}
+  },
+  "fastchess_estimate": {
+    "relative_elo": 45.15,
+    "plus_minus": 20.66,
+    "normalized_elo": 56.46,
+    "normalized_plus_minus": 25.52
+  },
+  "audit": {
+    "pairs": 356,
+    "pentanomial": [
+      28,
+      47,
+      146,
+      75,
+      60
+    ],
+    "candidate_loss_draw_win_by_color": {
+      "white": [
+        90,
+        77,
+        189
+      ],
+      "black": [
+        145,
+        73,
+        138
+      ]
+    },
+    "decision": "H1",
+    "games": 712,
+    "llr": 2.95,
+    "sha256": {
+      "fastchess": "0baffd067ee2df163c18b3b6707decf8feb50e1767d540f13cf5c1a9fd5304dd",
+      "candidate": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5",
+      "baseline": "175f5bef17bb427bd5b9770a3bea65503d0ccc32606db6a558a736a73fb17a16",
+      "book": "38492b5b65f1613ea06b78880e4de51b69d4ba0c92eb51d7b3ec95e1e78852db"
+    },
+    "config_sha256": "a665d4fb1204fce6dae50cee285efca95519b6556c073dd5d4d6ab79a557d8b0",
+    "log_sha256": "5d92fe94ffef052f921e24cf3515552bed5b91908c4d0a699ef60b87975cb6f6"
+  },
+  "log": "frontier-compact-primary.log.gz",
+  "log_gz_sha256": "ccb63b1c5ec2ccfdf986a07357aa1e44f159597d199a4d3dbb21b500363db566"
+}

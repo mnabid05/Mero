@@ -12,7 +12,8 @@ from chess_ai.backtest import opening_board, repetition_key
 from chess_ai.board import Board
 from chess_ai.gauntlet import UCIEngine
 from chess_ai.model import GameStatus
-from scripts.frontier_rating import SF18, books, digest
+from scripts.frontier_rating import SF18, digest
+from training.frontier_holdout import NEW_NET_BOOK, reserved_roots
 from training.features import indices, flip
 
 
@@ -64,7 +65,13 @@ def collect(shard,teacher,output,nodes,stride):
     manifest=json.loads((shard/"COMPLETE.json").read_text())
     if manifest["mode"]!="active" or manifest["opening_plies"]!=8:
         raise ValueError("expected an active eight-ply self-play shard")
-    reserved={repetition_key(opening_board(seq)) for suite in books().values() for _,seq in suite}
+    provenance=None
+    if (shard/"producer.json").exists():
+        provenance=json.loads((shard/"producer.json").read_text())
+        if (digest(shard/"games.tsv")!=provenance["ledger_sha256"] or
+                digest(shard/"positions.bullet")!=provenance["records_sha256"]):
+            raise ValueError("changed self-play output")
+    reserved=reserved_roots()
     output.mkdir(parents=True,exist_ok=False)
     counts={"train":0,"valid":0,"reserved":0,"short":0,"checked_games":0,"skipped_teacher":0}
     with sqlite3.connect(output/"labels.db") as db, UCIEngine([str(teacher.resolve())],{"Threads":1,"Hash":16}) as sf:
@@ -111,7 +118,8 @@ def collect(shard,teacher,output,nodes,stride):
                     board.push(move)
                 db.commit()
     if counts["checked_games"]!=manifest["completed"]: raise ValueError("missing completed games")
-    report=dict(schema=1,teacher=SF18,shard=manifest,ledger_sha256=digest(shard/"games.tsv"),
+    report=dict(schema=2,teacher=SF18,producer=provenance,shard=manifest,reserved_roots=len(reserved),
+                protected_search_book=NEW_NET_BOOK,ledger_sha256=digest(shard/"games.tsv"),
                 labels_sha256=digest(output/"labels.db"),nodes=nodes,stride=stride,counts=counts)
     (output/"COMPLETE.json").write_text(json.dumps(report,indent=2)+"\n")
     return report

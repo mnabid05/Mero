@@ -1,0 +1,18 @@
+{
+  "scope": "Invalid attempt; zero games count toward confirming strength",
+  "reservation": "compact384-confirm",
+  "seed": 31008104,
+  "book_sha256": "f707f7efa77361024bd56a1ea18c1e647b47047035e30fc635a1b49f38f741b2",
+  "root_cause_reported_by_watchdog": "Mac is on battery",
+  "games_discarded": 480,
+  "accepted_games": 0,
+  "audit_sha256": {
+    "match.log": "e05f056973062a2ea273e97c34f5fa581dc2e0e616d9fca4f6c2e843927a7f85",
+    "result.json": "1b357f2dabb0d75fd50d14e48817bb390cde3b8c5cb5e20503ac7ff5546b6822",
+    "config.json": "c6121f9b202389ab5abda8140d08a5ef5843f7777618e9f981ce00a24b272fda",
+    "inputs.json": "4813ee3153d9c464a9dcb2e0ab2752e85c20812838c5ce9e5ff3f0e7c429abb7"
+  },
+  "disposition": "Never resume this configuration or reuse its opening book. The independently audited primary H1 stands. Retry confirmation only on stable AC, on the next preregistered disjoint book, with the identical binaries and stopping rule.",
+  "retry_seed": 31008105,
+  "retry_book_sha256": "40b409703cfbd8ae75367c72bcece8ee9c37ecea3a5dffc17afabde43b0b37d3"
+}
