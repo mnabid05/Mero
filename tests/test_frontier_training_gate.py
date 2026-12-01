@@ -76,7 +76,7 @@ class TrainingGateTests(unittest.TestCase):
                       previous_train=OLD_TRAIN,previous_holdout=OLD_VALID,queen_layouts_sha256=PROBES,
                       train_sha256=train_sig,valid_sha256=valid_sig)
             split=dict(schema="frontier-mixed-v1",scope=seal["scope"],protected_search_book=NEW_NET_BOOK,
-                       reserved_roots=2512,groups=dict(train=dict(positions=4*n,sha256=train_sig),
+                       reserved_roots=3024,groups=dict(train=dict(positions=4*n,sha256=train_sig),
                                                        valid=dict(positions=16,sha256=valid_sig)))
             for fn,obj in (("COMPLETE",seal),("split",split)):
                 (root/(fn+".json")).write_text(json.dumps(obj))

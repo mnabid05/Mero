@@ -1,0 +1,356 @@
+{
+  "experiment": "Outcome-weight ablation and stronger-teacher data pilot; no Elo result",
+  "decision": "The standalone WDL65 net failed both queen panels and historical retention. Do not match or release.",
+  "production_pilot": {
+    "seeds": [
+      31009000,
+      31009001,
+      31009002,
+      31009003
+    ],
+    "games": 1024,
+    "quiet_selfplay_positions": 92112,
+    "teacher_train_before_global_dedup": 11463,
+    "teacher_validation_before_global_dedup": 2798,
+    "teacher_spot_checks": 32,
+    "rust_oracle_full_shard_records": 23191,
+    "release_search_replays": 748,
+    "sample_hashes": [
+      "411cd90b8f108c42a107a012f4cc542563ca7a0f113f946ddb8e96f6e31c6ad9",
+      "e1f2eaf464b36cefaeb39e98cb72e9d1b49b1f6bd4a838b962e26731a080d6ee",
+      "8d980f42ee8159280f7c51309f472366b963b18b3c3f11c227f1b56a1a471e21",
+      "c1a9e19405fb8b2c5c432e07e8ac82b53487188f1e30c80bb4aa51584d49fa59"
+    ],
+    "smoke_mix": {
+      "scope": "smoke; not eligible for production",
+      "strong_teacher_rows": 11371,
+      "replay_rows": 34113,
+      "valid": 2786,
+      "teacher_sources": [
+        "411cd90b8f108c42a107a012f4cc542563ca7a0f113f946ddb8e96f6e31c6ad9",
+        "e1f2eaf464b36cefaeb39e98cb72e9d1b49b1f6bd4a838b962e26731a080d6ee",
+        "8d980f42ee8159280f7c51309f472366b963b18b3c3f11c227f1b56a1a471e21",
+        "c1a9e19405fb8b2c5c432e07e8ac82b53487188f1e30c80bb4aa51584d49fa59"
+      ],
+      "previous_train": "45408fcaeedff7cb798f2cdac6d6c27b1ec912b28cc24a426d10d419dc704c74",
+      "previous_holdout": "339e241519b0d96d4e474902143ce9481ddddb5893664bc623fc9ae5848b3400",
+      "queen_layouts_sha256": "21bfa79548f30fd15a7e6e628abbeb586dd0a966413d4beaa155510db15f1111",
+      "train_sha256": "bcd22d28a80804042893932ee783bdf1dcf97b9cc99e49f93f2f945e36b217fc",
+      "valid_sha256": "07ab208ac8ba7fbee0c8fd26245cbce0ca5203ed4b7fbb7a49bad3b914e7a185"
+    }
+  },
+  "audit_report_sha256": "8e0b7ac9d2093092e0433ae9a1a9b0e228381dccd7e2b20066b55029b89d1a5e",
+  "recipe": {
+    "width": 384,
+    "wdl_weight": 0.65,
+    "train_rows": 19626685,
+    "batch_size": 2048,
+    "superbatches": 12,
+    "wdl_temperature_cp": 204.11592
+  },
+  "backend": "Bullet/Metal",
+  "trainer_revision": "5d70177680437b7c0ddf958bd4722d95afa78b0c",
+  "epoch_selected": "mero-bullet-12",
+  "float_probe_max_error_cp": 0.00044570312502401066,
+  "integer_parity": {
+    "kernels": 2,
+    "binary_sha256": "b6c6dcd12b5bbb13b006092bbf0ee13d7e66fd895f37792dc4082dbd26e292e4",
+    "kernel_sha256": [
+      "b6c6dcd12b5bbb13b006092bbf0ee13d7e66fd895f37792dc4082dbd26e292e4",
+      "55489804788e618d0e09bf8603004b101416000cee6afb9eef143d723ebefbc4"
+    ],
+    "weights_sha256": "49e62a788209635805b9f09e0f90c83426bc4dc1f7e15acda37881165692edf5",
+    "unique_fens": 555,
+    "material_buckets": 8,
+    "trace_paths": 17,
+    "trace_scores": 1001,
+    "integer_mismatches": 0
+  },
+  "qualification": {
+    "passed": false,
+    "binary_sha256": "b6c6dcd12b5bbb13b006092bbf0ee13d7e66fd895f37792dc4082dbd26e292e4",
+    "weights_sha256": "49e62a788209635805b9f09e0f90c83426bc4dc1f7e15acda37881165692edf5",
+    "recipe": "historical outcome-weight ablation",
+    "wdl_weight": 0.65,
+    "train_sha256": "45408fcaeedff7cb798f2cdac6d6c27b1ec912b28cc24a426d10d419dc704c74",
+    "valid_sha256": "339e241519b0d96d4e474902143ce9481ddddb5893664bc623fc9ae5848b3400",
+    "original": {
+      "n": 248,
+      "median_cp": 1076,
+      "nonpositive": 0
+    },
+    "supplementary": {
+      "n": 274,
+      "median_cp": 1063,
+      "nonpositive": 0,
+      "passed": false,
+      "panel_sha256": "f0dda38ddeb8c8ce6810f60496e4dd76e3c8887f79be7fe52d5125476cab4259",
+      "binary_sha256": "b6c6dcd12b5bbb13b006092bbf0ee13d7e66fd895f37792dc4082dbd26e292e4"
+    },
+    "aggregate_nps": {
+      "baseline": 1182266,
+      "candidate": 1307901
+    },
+    "median_paired_nps_ratio": 1.1268581278885221,
+    "same_source_control_sha256": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5",
+    "same_source_nps_ratio": 0.9437231255075993,
+    "scope": "qualification only; not Elo"
+  },
+  "deployed_common_target_check": {
+    "match_eligible": false,
+    "weights_sha256": "49e62a788209635805b9f09e0f90c83426bc4dc1f7e15acda37881165692edf5",
+    "candidate": "b6c6dcd12b5bbb13b006092bbf0ee13d7e66fd895f37792dc4082dbd26e292e4",
+    "control": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5",
+    "queen_pass": false,
+    "fresh_removed_as_historical_collisions": 66,
+    "comparison": {
+      "historical": {
+        "control": {
+          "rows": 16318,
+          "mixed_mse": 0.03129794208807754,
+          "teacher_mse": 0.009004759168076814,
+          "outcome_brier": 0.10534950438595009
+        },
+        "candidate": {
+          "rows": 16318,
+          "mixed_mse": 0.033584507303346035,
+          "teacher_mse": 0.012527138468482647,
+          "outcome_brier": 0.10640025551608123
+        }
+      },
+      "fresh": {
+        "control": {
+          "rows": 2720,
+          "mixed_mse": 0.03735428931568973,
+          "teacher_mse": 0.040352893481478795,
+          "outcome_brier": 0.07465704379933802
+        },
+        "candidate": {
+          "rows": 2720,
+          "mixed_mse": 0.03507478319785327,
+          "teacher_mse": 0.03906355941259712,
+          "outcome_brier": 0.07138736563254677
+        }
+      }
+    },
+    "mixed_loss_ratios": {
+      "historical": 1.0730580051823766,
+      "fresh": 0.9389760544345569
+    },
+    "scope": "development screening only; not Elo"
+  },
+  "first_batch_interleaved_nps": {
+    "binary_sha256": {
+      "baseline": "175f5bef17bb427bd5b9770a3bea65503d0ccc32606db6a558a736a73fb17a16",
+      "candidate": "58041222b0f82c9345c1fe00868574c461ad814deb42117697368ff8b5ff87d5"
+    },
+    "aggregate_nps": {
+      "baseline": 1128084,
+      "candidate": 1310580
+    },
+    "median_paired_ratio": 1.1938606938390648,
+    "samples": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            14
+          ],
+          "bestmove": "e2e4",
+          "nodes": 240000,
+          "ms": 176,
+          "nps": 1363636
+        },
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            14
+          ],
+          "bestmove": "e2e4",
+          "nodes": 240000,
+          "ms": 140,
+          "nps": 1714285
+        }
+      },
+      {
+        "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            -55
+          ],
+          "bestmove": "e2a6",
+          "nodes": 240000,
+          "ms": 279,
+          "nps": 860215
+        },
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            -55
+          ],
+          "bestmove": "e2a6",
+          "nodes": 240000,
+          "ms": 287,
+          "nps": 836236
+        }
+      },
+      {
+        "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+        "baseline": {
+          "depth": 12,
+          "score": [
+            "cp",
+            190
+          ],
+          "bestmove": "b4f4",
+          "nodes": 240000,
+          "ms": 147,
+          "nps": 1632653
+        },
+        "candidate": {
+          "depth": 12,
+          "score": [
+            "cp",
+            190
+          ],
+          "bestmove": "b4f4",
+          "nodes": 240000,
+          "ms": 118,
+          "nps": 2033898
+        }
+      },
+      {
+        "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            207
+          ],
+          "bestmove": "c3d5",
+          "nodes": 240000,
+          "ms": 217,
+          "nps": 1105990
+        },
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            207
+          ],
+          "bestmove": "c3d5",
+          "nodes": 240000,
+          "ms": 252,
+          "nps": 952380
+        }
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            14
+          ],
+          "bestmove": "e2e4",
+          "nodes": 240000,
+          "ms": 142,
+          "nps": 1690140
+        },
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            14
+          ],
+          "bestmove": "e2e4",
+          "nodes": 240000,
+          "ms": 171,
+          "nps": 1403508
+        }
+      },
+      {
+        "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            -55
+          ],
+          "bestmove": "e2a6",
+          "nodes": 240000,
+          "ms": 270,
+          "nps": 888888
+        },
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            -55
+          ],
+          "bestmove": "e2a6",
+          "nodes": 240000,
+          "ms": 234,
+          "nps": 1025641
+        }
+      },
+      {
+        "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+        "candidate": {
+          "depth": 12,
+          "score": [
+            "cp",
+            190
+          ],
+          "bestmove": "b4f4",
+          "nodes": 240000,
+          "ms": 118,
+          "nps": 2033898
+        },
+        "baseline": {
+          "depth": 12,
+          "score": [
+            "cp",
+            190
+          ],
+          "bestmove": "b4f4",
+          "nodes": 240000,
+          "ms": 142,
+          "nps": 1690140
+        }
+      },
+      {
+        "fen": "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+        "baseline": {
+          "depth": 8,
+          "score": [
+            "cp",
+            207
+          ],
+          "bestmove": "c3d5",
+          "nodes": 240000,
+          "ms": 257,
+          "nps": 933852
+        },
+        "candidate": {
+          "depth": 8,
+          "score": [
+            "cp",
+            207
+          ],
+          "bestmove": "c3d5",
+          "nodes": 240000,
+          "ms": 217,
+          "nps": 1105990
+        }
+      }
+    ]
+  },
+  "formal_2700_games_played": 0
+}

@@ -101,8 +101,8 @@ selection, then test native/scalar parity and both queen panels before games.
 Test king-relative input buckets as their own ablation after this baseline;
 do not simultaneously enlarge the network and change the training distribution.
 
-Fresh teacher shards exclude entire games beginning at any of the 2,512
-reserved roots (2,000 for the new-net SPRT and 512 for the external test).
+Fresh teacher shards exclude entire games beginning at any of the 3,024
+reserved roots (2,000 for the new-net SPRT, 512 for the 2700 test, and 512 for the 3000 test).
 The exporter also removes those layouts in either orientation from replay.
 The shuffled historical replay file has no game boundaries; this is a
 position-level exclusion for replay, not a whole-game guarantee for that
@@ -157,6 +157,57 @@ If the primary fails, do not spend the confirmation book.
 A pass would support **above Stockfish 18's 3000 setting under these conditions**.
 A ratings-list 3000 needs an independent pool of rated opponents under that
 list's conditions; this test does not establish a FIDE or online rating.
+
+## The 2700 milestone
+
+Keep the 3000 books sealed. The 2700 suite uses a different unused slice of
+the original Mero 8 whole-game holdouts: zero-based rows 1744–1999 of the
+primary book and 1000–1255 of the confirmation book. Freeze the executable
+before either test. Use the same time control, thread counts, color pairing
+and lower confidence bound as above; pass both books separately. Invoke
+`scripts.frontier_rating` with `--setting 2700`. A pass is relative to
+Stockfish 18's 2700 setting, not a general or human rating.
+
+**Outcome-weight experiment.** In addition to the larger distillation run,
+train a 384-unit net from scratch on the exact 19,626,685 positions used to
+fit Mero 8. Keep the eight output buckets, cosine schedule, 12 superbatches
+and quantization; change the training target from 50% game result / 50%
+search evaluation to 65% / 35%. This is a full-size alternative fit, not
+training on the four new shards. Compare deployed integers against the old
+weights with the identical compact kernel. Before a match require both queen
+panels, lower 50:50 mixed error on first-batch teacher validation, and at
+most 1% relative regression on the old validation split. Remove historical
+training layouts in either orientation from the fresh validation set. Do not
+select a checkpoint or tune a threshold by playing the 2700 books.
+
+**Observed:** the 65% fit improved fresh mixed loss by 6.1% on 2,720
+validation positions not found in historical training, but historical mixed
+loss worsened by 7.3%. Queen-removal medians were 1,076 and 1,063 cp. Native
+and scalar integer scores agreed, so this is a model-quality failure, not
+an inference mismatch. The weights were rejected before matches; no Elo was
+inferred. [Fit, comparison and data audit](../backtests/frontier-2700-first-fit.json).
+
+The four-shard starter produced 92,112 quiet positions in 1,024 games.
+After Stockfish labeling and cross-shard filtering, it supplied 11,371
+distinct training examples and 2,786 validation examples. All 32 sampled
+teacher labels reproduced; 23,191 native records matched the Rust encoder.
+The next fit retains the 50% outcome target and mixes stronger teacher labels
+with historical replay. The large untimed campaign can wait for stable power:
+
+```sh
+python3 -m training.frontier_powered "$RESEARCH" build/frontier-production build/frontier-fit build/frontier-first4-audit/COMPLETE.json --max-shards 1280 --workers 10
+```
+
+This supervisor retries only power interruptions, never invalid data or a
+negative qualification. It requires a full minute of stable AC before
+resuming, limits retries and waits, and records events in `power-history.jsonl`.
+A sealed game ledger can be relabeled in a fresh attempt; partial label
+databases are never combined. Timed matches have no automatic resume.
+
+For a small development baseline (not a qualification), the frozen Mero 8
+release has a separate 16-opening / 32-game probe at 100 ms per move:
+`python3 -m scripts.frontier_baseline2700 "$RESEARCH" NEW_DIR`.
+It does not use either final 2700 book.
 
 References: [Stockfish's UCI options and WDL semantics](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-%26-Commands.html),
 [the Bullet trainer](https://github.com/jw1912/bullet), and

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from scripts.frontier_rating import ROOT, SF18, digest, powered
-from training.frontier_batch import MERO8, guarded
+from training.frontier_batch import MERO8, guarded, interval
 from training.frontier_campaign import completed
 from training.frontier_sample_audit import ORACLE
 from training.frontier_train import BENCH
@@ -29,7 +29,7 @@ def check(research,root,out):
         def stage(tag,args,cwd=ROOT):guarded([python,*args],out/(tag+".log"),cwd=cwd)
         def read(p):return json.loads(p.read_text())
         records=[read(p/"COMPLETE.json") for p in paths]
-        timings=[read(p.parent/"timing.json") for p in paths]
+        timings=[interval(p.parent) for p in paths]
         wall=max(r["end_utc_seconds"] for r in timings)-min(r["start_utc_seconds"] for r in timings)
         if wall<=0:raise ValueError("invalid measured production interval")
         for i,p in enumerate(paths):

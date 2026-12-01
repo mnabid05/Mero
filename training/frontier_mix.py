@@ -36,14 +36,18 @@ def layout(placement):
     return occ.to_bytes(8,"little")+pcs
 
 
-def canonical(raw):
+def reflected_layout(raw):
     occ=int.from_bytes(raw[:8],"little")
     reflected=[]; n=0
     while occ:
         sq=(occ&-occ).bit_length()-1
         pc=(raw[8+n//2]>>(4*(n%2)))&15
         reflected.append((sq^56,pc^8)); n+=1; occ&=occ-1
-    return min(raw[:24],layout(reflected))
+    return layout(reflected)
+
+
+def canonical(raw):
+    return min(raw[:24],reflected_layout(raw))
 
 
 def pack(fen,teacher,outcome):
